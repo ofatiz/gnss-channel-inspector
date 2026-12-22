@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnss-channel-inspector"
+dynamic = ["version"]
+description = "Epoch-wise count of tracked GNSS signals in RINEX 3/4 observation files and Android raw logs, per constellation, signal, center frequency and RF band."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Omer Faruk Atiz", email = "oatiz@erbakan.edu.tr" }]
+keywords = ["GNSS", "RINEX", "tracking channels", "smartphone GNSS", "signal availability"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Science/Research",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = ["PySide6", "matplotlib", "numpy"]
+
+[project.urls]
+Repository = "https://github.com/ofatiz/gnss-channel-inspector"
+Issues = "https://github.com/ofatiz/gnss-channel-inspector/issues"
+
+[project.gui-scripts]
+gnss-channel-inspector = "gnss_channel_inspector.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.dynamic]
+version = {attr = "gnss_channel_inspector.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gnss_channel_inspector = [
+    "data/wordmark.svg",
+    "data/icon.svg",
+    "data/icon_16.png",
+    "data/icon_32.png",
+    "data/icon_256.png",
+    "data/app.ico",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

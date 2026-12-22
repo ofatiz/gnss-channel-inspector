@@ -1,0 +1,10 @@
+name: gnss-channel-inspector
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.13
+  - pyside6
+  - matplotlib
+  - numpy
